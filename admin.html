@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniPic Admin Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fc;color:#172033}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#10264a;color:white;padding:25px 16px}
+.brand{font-size:27px;font-weight:800;padding:5px 12px 35px;color:#60a5fa}
+.sidebar a{display:block;padding:13px 15px;margin:5px 0;color:#dbeafe;text-decoration:none;border-radius:8px;font-size:14px}
+.sidebar a.active,.sidebar a:hover{background:#2563eb;color:white}
+.sidebar .bottom{margin-top:35px;border-top:1px solid #ffffff25;padding-top:20px}
+.content{flex:1;padding:30px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.topbar h1{font-size:27px}
+.topbar p{font-size:13px;color:#64748b;margin-top:5px}
+.admin{background:white;border:1px solid #e5e7eb;padding:10px 15px;border-radius:8px;font-size:13px}
+.welcome{background:linear-gradient(120deg,#17366b,#2563eb);padding:30px;border-radius:14px;color:white;margin-bottom:25px}
+.welcome h2{font-size:25px;margin-bottom:8px}
+.welcome p{color:#dbeafe;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:25px}
+.stat{background:white;padding:22px;border-radius:12px;border:1px solid #e8edf5}
+.stat span{color:#64748b;font-size:13px}
+.stat h2{font-size:29px;margin-top:12px;color:#1d4ed8}
+.panel{background:white;border:1px solid #e8edf5;border-radius:12px;padding:23px;margin-bottom:22px}
+.panel h2{font-size:19px;margin-bottom:18px}
+.upload{border:2px dashed #93b4ed;border-radius:12px;padding:35px;text-align:center;background:#f8fbff}
+.upload p{color:#64748b;font-size:13px;margin:10px 0 18px}
+button,.btn{border:0;background:#2563eb;color:white;padding:11px 17px;border-radius:7px;cursor:pointer;font-size:13px}
+button:hover,.btn:hover{background:#1d4ed8}
+.secondary{background:#64748b}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.photo{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+.photo img{width:100%;height:155px;object-fit:cover}
+.photo div{padding:12px;font-size:13px}
+.photo button{margin-top:9px;background:#dc2626}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #eee}
+th{color:#64748b}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
+.notice{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:8px;font-size:13px;color:#9a3412;line-height:1.6}
+@media(max-width:900px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.photos{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.layout{display:block}
+.sidebar{width:100%;padding:15px}
+.brand{padding:5px 10px 15px}
+.sidebar a{display:inline-block;padding:9px}
+.content{padding:18px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.photos{grid-template-columns:1fr}
+.topbar h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">UniPic.</div>
+<a href="#dashboard" class="active">▦ Dashboard</a>
+<a href="#upload">＋ Upload Photos</a>
+<a href="#gallery">▧ All Photos</a>
+<a href="#categories">▤ Categories</a>
+<a href="#downloads">↓ Downloads</a>
+<a href="#advertisements">▣ Advertisements</a>
+<a href="#settings">⚙ Settings</a>
+<div class="bottom">
+<a href="/">↗ View Website</a>
+</div>
+</aside>
+
+<main class="content">
+<div class="topbar">
+<div>
+<h1>Dashboard Overview</h1>
+<p>Welcome to your UniPic administration panel.</p>
+</div>
+<div class="admin">Administrator</div>
+</div>
+
+<section class="welcome" id="dashboard">
+<h2>Welcome to UniPic!</h2>
+<p>Manage your photography website from one place.</p>
+</section>
+
+<section class="stats">
+<div class="stat"><span>Total Photos</span><h2 id="total">0</h2></div>
+<div class="stat"><span>Uploaded Today</span><h2 id="today">0</h2></div>
+<div class="stat"><span>Categories</span><h2>5</h2></div>
+<div class="stat"><span>Downloads</span><h2>0</h2></div>
+</section>
+
+<section class="panel" id="upload">
+<h2>Upload New Photos</h2>
+<div class="upload">
+<h3>＋ Add your photos</h3>
+<p>Select image files from your computer to preview them here.</p>
+<input type="file" id="files" accept="image/*" multiple>
+</div>
+</section>
+
+<section class="panel" id="gallery">
+<h2>Photo Management</h2>
+<div class="photos" id="photos">
+<p style="color:#64748b">No photos selected yet.</p>
+</div>
+</section>
+
+<section class="panel" id="categories">
+<h2>Photo Categories</h2>
+<table>
+<tr><th>Category</th><th>Status</th></tr>
+<tr><td>Nature</td><td>Active</td></tr>
+<tr><td>Flowers</td><td>Active</td></tr>
+<tr><td>Cars</td><td>Active</td></tr>
+<tr><td>Technology</td><td>Active</td></tr>
+<tr><td>Animals</td><td>Active</td></tr>
+</table>
+</section>
+
+<section class="panel" id="downloads">
+<h2>Download Statistics</h2>
+<p style="color:#64748b;font-size:14px">Download tracking will be available after connecting the website to a database.</p>
+</section>
+
+<section class="panel" id="advertisements">
+<h2>Advertisements</h2>
+<p style="color:#64748b;font-size:14px">AdSense integration can be configured after your website is approved by Google.</p>
+</section>
+
+<section class="panel" id="settings">
+<h2>Website Settings</h2>
+<p style="font-size:14px;color:#64748b">Website: UniPic</p>
+<p style="font-size:14px;color:#64748b;margin-top:8px">Hosting: Cloudflare</p>
+</section>
+
+<div class="notice">
+<strong>Important security notice:</strong> This is currently an admin dashboard preview. It does not have secure administrator authentication or permanent photo storage. Do not upload private images or treat this page as a protected admin system until we connect secure login and storage.
+</div>
+<footer>© 2026 UniPic Admin Dashboard</footer>
+</main>
+</div>
+
+<script>
+const files=document.getElementById('files');
+const photos=document.getElementById('photos');
+let count=0;
+
+files.addEventListener('change',function(){
+  if(count===0) photos.innerHTML='';
+  Array.from(this.files).forEach(file=>{
+    if(!file.type.startsWith('image/')) return;
+    const url=URL.createObjectURL(file);
+    const card=document.createElement('div');
+    card.className='photo';
+    const img=document.createElement('img');
+    img.src=url;
+    img.alt=file.name;
+    const info=document.createElement('div');
+    const name=document.createElement('p');
+    name.textContent=file.name;
+    const remove=document.createElement('button');
+    remove.textContent='Remove preview';
+    remove.onclick=()=>{
+      URL.revokeObjectURL(url);
+      card.remove();
+      count--;
+      document.getElementById('total').textContent=count;
+      if(count===0) photos.innerHTML='<p style="color:#64748b">No photos selected yet.</p>';
+    };
+    info.append(name,remove);
+    card.append(img,info);
+    photos.append(card);
+    count++;
+  });
+  document.getElementById('total').textContent=count;
+  document.getElementById('today').textContent=count;
+  this.value='';
+});
+</script>
+</body>
+</html>
